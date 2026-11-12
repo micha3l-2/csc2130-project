@@ -1,0 +1,400 @@
+
+/* =====================================================
+   ESHIBINGA K SECONDARY SCHOOL
+   Motto: Spring to Excellence
+   WEEK 5 - PROFESSIONAL CSS DESIGN
+   Navy Blue + Green + Modern Gradients
+===================================================== */
+
+/* 1. GLOBAL DESIGN VARIABLES */
+:root {
+    --navy: #14213D;
+    --navy-light: #203B68;
+    --blue: #2F6FB2;
+    --green: #168B55;
+    --green-light: #25B875;
+    --white: #FFFFFF;
+    --background: #F4F7FB;
+    --text: #303B4A;
+    --muted: #718096;
+    --border: #E1E7EF;
+
+    --gradient-primary: linear-gradient(
+        135deg,
+        #14213D,
+        #203B68,
+        #2F6FB2
+    );
+
+    --gradient-green: linear-gradient(
+        135deg,
+        #126B43,
+        #168B55,
+        #25B875
+    );
+
+    --shadow: 0 8px 25px rgba(20, 33, 61, 0.10);
+    --shadow-hover: 0 14px 35px rgba(20, 33, 61, 0.18);
+}
+
+/* 2. RESET */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--background);
+}
+
+/* 3. HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--navy);
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+/* 4. HEADER */
+header {
+    background: var(--gradient-primary);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 5px solid var(--green);
+}
+
+header h1,
+header h2,
+header h3 {
+    color: var(--white);
+}
+
+header p {
+    color: #E4ECF8;
+}
+
+/* 5. CIRCULAR SCHOOL LOGO */
+header img,
+.school-logo,
+.logo {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 4px solid var(--white);
+    background: var(--white);
+    padding: 3px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+header img:hover,
+.school-logo:hover,
+.logo:hover {
+    transform: scale(1.08) rotate(4deg);
+    box-shadow: 0 8px 25px rgba(37, 184, 117, 0.4);
+}
+
+/* 6. NAVIGATION */
+nav {
+    background: var(--navy);
+    padding: 15px 12px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid var(--green);
+}
+
+nav a {
+    display: inline-block;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    color: var(--white);
+    background: var(--gradient-green);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(22, 139, 85, 0.35);
+}
+
+/* 7. MAIN CONTENT */
+main {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+article {
+    background: var(--white);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+aside {
+    background: linear-gradient(135deg, #E8F5EF, #E8F0FA);
+    padding: 20px;
+    margin: 25px 0;
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
+}
+
+/* 8. LINKS */
+a {
+    color: var(--blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+/* 9. BUTTONS */
+button,
+input[type="submit"],
+input[type="reset"] {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background: var(--gradient-green);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(22, 139, 85, 0.3);
+}
+
+/* 10. FORMS */
+form {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 700px;
+    margin: 25px auto;
+    box-shadow: var(--shadow);
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: var(--navy);
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 139, 85, 0.13);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 7px;
+}
+
+/* 11. TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    margin: 25px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+caption {
+    font-weight: 700;
+    color: var(--navy);
+    padding: 15px;
+}
+
+th {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+    background: #EDF4FA;
+}
+
+tr:hover {
+    background: #E3F4EB;
+}
+
+/* 12. IMAGES */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* 13. FOOTER */
+footer {
+    background: var(--gradient-primary);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    border-top: 5px solid var(--green);
+}
+
+footer p {
+    color: var(--white);
+    margin: 5px 0;
+}
+
+/* 14. HOVER EFFECTS */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 3px;
+}
+
+/* 15. RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    main {
+        width: 96%;
+        padding: 12px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 9px 11px;
+        font-size: 14px;
+    }
+
+    header img,
+    .school-logo,
+    .logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}
+
+/* Google Maps iframe */
+iframe {
+    border: 0;
+    max-width: 100%;
+    border-radius: 10px;
+}
