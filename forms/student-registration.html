@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Eshibinga K Secondary School</title>
+</head>
+<body>
+
+    <header>
+        <h1>Eshibinga K Secondary School</h1>
+        <p>Spring to Excellence</p>
+        <h2>Student Registration Form</h2>
+    </header>
+
+    <main>
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname"
+                       placeholder="Enter your full name" required>
+                <br><br>
+
+                <label for="admission">Admission Number:</label>
+                <input type="text" id="admission" name="admission"
+                       placeholder="Enter admission number" required>
+                <br><br>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email"
+                       placeholder="example@gmail.com" required>
+                <br><br>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="07XXXXXXXX" required>
+                <br><br>
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+                <br><br>
+
+                <p>Gender:</p>
+                <input type="radio" id="male" name="gender" value="Male" required>
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender" value="Female">
+                <label for="female">Female</label>
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend>School Information</legend>
+
+                <label for="class">Class:</label>
+                <select id="class" name="class" required>
+                    <option value="">-- Select Class --</option>
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+                </select>
+                <br><br>
+
+                <label for="photo">Student Photo:</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+                <br><br>
+
+                <input type="checkbox" id="agreement" name="agreement" required>
+                <label for="agreement">
+                    I confirm that the information provided is correct.
+                </label>
+            </fieldset>
+
+            <br>
+
+            <button type="submit">Register Student</button>
+            <button type="reset">Clear Form</button>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Eshibinga K Secondary School</p>
+    </footer>
+
+</body>
+</html>
