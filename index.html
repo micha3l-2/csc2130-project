@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>School Management System</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -96,11 +95,52 @@
 
             </div>
         </section>
+        <!-- Week 8: Click Event -->
+<section class="card-section">
+    <h2>Student Interaction</h2>
+
+    <button id="week8-welcome-button">
+        Click to Welcome Students
+    </button>
+
+    <p id="week8-welcome-message"></p>
+    <!-- Week 8: Live Character Counter -->
+<h3>Write a Message</h3>
+
+<textarea
+    id="week8-message-input"
+    placeholder="Write your message here..."
+    rows="4">
+</textarea>
+
+<p>
+    Characters: <span id="week8-character-count">0</span>
+</p>
+<!-- Week 8: Submit Event -->
+<h3>Student Feedback Form</h3>
+
+<form id="week8-feedback-form">
+
+    <label for="week8-student-name">Student Name:</label>
+
+    <input
+        type="text"
+        id="week8-student-name"
+        placeholder="Enter your name"
+        required>
+
+    <button type="submit">Submit Feedback</button>
+
+</form>
+
+<p id="week8-form-message"></p>
+</section>
     </main>
     <!-- Back to Top Button -->
 <a href="#" class="back-to-top" aria-label="Back to top">
     ↑
 </a>
 
+<script src="js/main.js" defer></script>
 </body>
 </html>

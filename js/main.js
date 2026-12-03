@@ -191,3 +191,114 @@ if (registrationForm) {
         alert("Registration form submitted successfully!");
     });
 }
+
+// ====================================
+// WEEK 8: FUNCTIONS
+// ====================================
+
+// Function 1: Calculate total student marks
+function calculateTotalMarks(mark1, mark2) {
+    return mark1 + mark2;
+}
+
+// Function 2: Calculate average marks
+function calculateAverage(total, subjects) {
+    return total / subjects;
+}
+
+// Test the functions
+let totalMarks = calculateTotalMarks(70, 80);
+let averageMarks = calculateAverage(totalMarks, 2);
+
+console.log("Total Marks: " + totalMarks);
+console.log("Average Marks: " + averageMarks);
+
+// ====================================
+// WEEK 8: ARRAYS
+// ====================================
+
+let week8Students = ["Michael", "Brian", "Sandra", "Edwin"];
+
+console.log("Student List:");
+
+week8Students.forEach(function(student) {
+    console.log(student);
+});
+
+console.log("Total Students: " + week8Students.length);
+
+// ====================================
+// WEEK 8: ARRAY OF OBJECTS
+// ====================================
+
+let week8StudentRecords = [
+    {
+        name: "Michael",
+        admission: "001",
+        marks: 80
+    },
+    {
+        name: "Brian",
+        admission: "002",
+        marks: 75
+    },
+    {
+        name: "Sandra",
+        admission: "003",
+        marks: 90
+    }
+];
+
+// Display student records
+week8StudentRecords.forEach(function(student) {
+    console.log("Name: " + student.name);
+    console.log("Admission: " + student.admission);
+    console.log("Marks: " + student.marks);
+});
+
+// ====================================
+// WEEK 8: CLICK EVENT
+// ====================================
+
+let week8WelcomeButton = document.getElementById("week8-welcome-button");
+let week8WelcomeMessage = document.getElementById("week8-welcome-message");
+
+if (week8WelcomeButton && week8WelcomeMessage) {
+    week8WelcomeButton.addEventListener("click", function() {
+        week8WelcomeMessage.textContent =
+            "Welcome to Eshibinga K Secondary School! Spring to Excellence!";
+    });
+}
+
+// ====================================
+// WEEK 8: LIVE CHARACTER COUNTER
+// ====================================
+
+let week8MessageInput = document.getElementById("week8-message-input");
+let week8CharacterCount = document.getElementById("week8-character-count");
+
+if (week8MessageInput && week8CharacterCount) {
+    week8MessageInput.addEventListener("input", function() {
+        week8CharacterCount.textContent = week8MessageInput.value.length;
+    });
+}
+
+// ====================================
+// WEEK 8: FORM SUBMIT EVENT
+// ====================================
+
+let week8FeedbackForm = document.getElementById("week8-feedback-form");
+let week8StudentName = document.getElementById("week8-student-name");
+let week8FormMessage = document.getElementById("week8-form-message");
+
+if (week8FeedbackForm && week8StudentName && week8FormMessage) {
+    week8FeedbackForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        week8FormMessage.textContent =
+            "Thank you, " + week8StudentName.value +
+            "! Your feedback has been submitted successfully.";
+
+        week8FeedbackForm.reset();
+    });
+}
