@@ -1,146 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Management System</title>
+
+    <meta name="description" content="Welcome to Eshibinga K Secondary School. Spring to Excellence.">
+
+    <title>Eshibinga K Secondary School | Home</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body id="top">
 
- <header>
-    <img src="images/logo.png"
-         alt="Eshibinga K Secondary School logo"
-         width="100">
+    <!-- HEADER -->
+    <header class="school-header">
 
-    <h1 id="school-heading">Welcome to Eshibinga K Secondary School</h1>
-    <button id="welcome-button">Click Me</button>
+        <img src="images/logo.png"
+             alt="Eshibinga K Secondary School Logo"
+             class="school-logo">
 
-<p id="welcome-message"></p>
-<button id="toggle-button">Show/Hide School Information</button>
+        <h1 id="school-heading">
+            Welcome to Eshibinga K Secondary School
+        </h1>
 
-<p id="school-info">
-    Eshibinga K Secondary School is committed to academic excellence.
-    Our motto is Spring to Excellence!
-</p>
+        <p>Spring to Excellence!</p>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
+        <!-- WEEK 7: BUTTON INTERACTION -->
+        <button id="welcome-button" type="button">
+            Click Me
+        </button>
 
+        <p id="welcome-message"></p>
+
+        <button id="toggle-button" type="button">
+            Show/Hide School Information
+        </button>
+
+        <p id="school-info">
+            Eshibinga K Secondary School is committed to academic excellence.
+            Our motto is Spring to Excellence!
+        </p>
+
+    </header>
+
+
+    <!-- WEEK 9: RESPONSIVE NAVIGATION -->
+
+    <div class="navigation-container">
+
+        <button
+            id="week9-menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="week9-menu">
+
+            ☰ Menu
+
+        </button>
+
+        <nav id="week9-menu">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
     <main>
 
-    <img src="images/school-banner.jpg"
-         alt="Eshibinga K Secondary School campus and students"
-         width="100%"
-         loading="lazy">
+        <!-- SCHOOL BANNER -->
+        <section>
 
-    <h2>Welcome</h2>
+            <img src="images/school-banner.jpg"
+                 alt="Eshibinga K Secondary School campus and students"
+                 loading="lazy">
 
-        <p>
-            The School Management System is a web-based application
-            designed to help schools manage information efficiently
-            and improve school record management.
-        </p>
+            <h2>Welcome</h2>
 
-        <p>
-            Student Name: Michael Amakobe<br>
-            Registration Number: COM/0070/25
-        </p>
+            <p>
+                The School Management System is a web-based application
+                designed to help schools manage information efficiently
+                and improve school record management.
+            </p>
 
-        <h2>Project Features</h2>
+            <p>
+                Student Name: Michael Amakobe<br>
+                Registration Number: COM/0070/25
+            </p>
 
-        <ul>
-            <li>Student Management</li>
-            <li>Teacher Management</li>
-            <li>Attendance Management</li>
-            <li>Examination and Results Management</li>
-            <li>Fee Management</li>
-        </ul>
-        <h2>School Introduction Video</h2>
+        </section>
 
-<video controls
-       width="640"
-       height="360"
-       poster="images/school-banner.jpg">
 
-    <source src="videos/school-introduction.mp4" type="video/mp4">
+        <!-- PROJECT FEATURES -->
+        <section>
 
-    Your browser does not support the video element.
-</video>
+            <h2>Project Features</h2>
 
-            <section class="card-section">
+            <ul>
+                <li>Student Management</li>
+                <li>Teacher Management</li>
+                <li>Attendance Management</li>
+                <li>Examination and Results Management</li>
+                <li>Fee Management</li>
+            </ul>
+
+        </section>
+
+
+        <!-- SCHOOL INTRODUCTION VIDEO -->
+        <section>
+
+            <h2>School Introduction Video</h2>
+
+            <video controls
+                   width="640"
+                   height="360"
+                   poster="images/school-banner.jpg">
+
+                <source src="videos/school-introduction.mp4"
+                        type="video/mp4">
+
+                Your browser does not support the video element.
+
+            </video>
+
+        </section>
+
+
+        <!-- SCHOOL UPDATES -->
+        <section class="card-section">
+
             <h2>School Updates</h2>
 
             <div class="card-container">
 
                 <article class="card">
+
                     <h3>Latest News</h3>
-                    <p>Stay updated with the latest news and achievements from Eshibinga K Secondary School.</p>
+
+                    <p>
+                        Stay updated with the latest news and achievements
+                        from Eshibinga K Secondary School.
+                    </p>
+
                 </article>
 
+
                 <article class="card">
+
                     <h3>Upcoming Events</h3>
-                    <p>Discover upcoming school activities, meetings, competitions and important dates.</p>
+
+                    <p>
+                        Discover upcoming school activities, meetings,
+                        competitions and important dates.
+                    </p>
+
                 </article>
 
+
                 <article class="card">
+
                     <h3>Announcements</h3>
-                    <p>Read important notices and announcements from the school administration.</p>
+
+                    <p>
+                        Read important notices and announcements
+                        from the school administration.
+                    </p>
+
                 </article>
 
             </div>
+
         </section>
-        <!-- Week 8: Click Event -->
-<section class="card-section">
-    <h2>Student Interaction</h2>
 
-    <button id="week8-welcome-button">
-        Click to Welcome Students
-    </button>
 
-    <p id="week8-welcome-message"></p>
-    <!-- Week 8: Live Character Counter -->
-<h3>Write a Message</h3>
+        <!-- WEEK 8: STUDENT INTERACTION -->
+        <section class="card-section">
 
-<textarea
-    id="week8-message-input"
-    placeholder="Write your message here..."
-    rows="4">
-</textarea>
+            <h2>Student Interaction</h2>
 
-<p>
-    Characters: <span id="week8-character-count">0</span>
-</p>
-<!-- Week 8: Submit Event -->
-<h3>Student Feedback Form</h3>
+            <button id="week8-welcome-button" type="button">
+                Click to Welcome Students
+            </button>
 
-<form id="week8-feedback-form">
+            <p id="week8-welcome-message"></p>
 
-    <label for="week8-student-name">Student Name:</label>
 
-    <input
-        type="text"
-        id="week8-student-name"
-        placeholder="Enter your name"
-        required>
+            <!-- WEEK 8: LIVE CHARACTER COUNTER -->
+            <h3>Write a Message</h3>
 
-    <button type="submit">Submit Feedback</button>
+            <textarea
+                id="week8-message-input"
+                placeholder="Write your message here..."
+                rows="4">
+            </textarea>
 
-</form>
+            <p>
+                Characters:
+                <span id="week8-character-count">0</span>
+            </p>
 
-<p id="week8-form-message"></p>
+
+            <!-- WEEK 8: FEEDBACK FORM -->
+            <h3>Student Feedback Form</h3>
+
+            <form id="week8-feedback-form">
+
+                <label for="week8-student-name">
+                    Student Name:
+                </label>
+
+                <input
+                    type="text"
+                    id="week8-student-name"
+                    placeholder="Enter your name"
+                    required>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+            <p id="week8-form-message"></p>
+
+        </section>
+    
+    <!-- Week 9: Add and Remove Tasks -->
+    <section>
+        <h2>Week 9: Student Task List</h2>
+
+        <input
+            type="text"
+            id="week9-task-input"
+            placeholder="Enter a task"
+        >
+
+        <button id="week9-add-task-button" type="button">
+            Add Task
+        </button>
+
+        <ul id="week9-task-list"></ul>
+    </section>
+    <!-- Week 9: Live Message Updates -->
+<section>
+    <h2>Week 9: Live Message Preview</h2>
+
+    <label for="week9-live-message-input">
+        Type your message:
+    </label>
+
+    <textarea
+        id="week9-live-message-input"
+        rows="4"
+        placeholder="Start typing your message..."
+    ></textarea>
+
+    <h3>Message Preview:</h3>
+
+    <p id="week9-live-message-output">
+        Your message will appear here.
+    </p>
 </section>
-    </main>
-    <!-- Back to Top Button -->
-<a href="#" class="back-to-top" aria-label="Back to top">
-    ↑
-</a>
 
-<script src="js/main.js" defer></script>
+    </main>
+
+
+    <!-- BACK TO TOP -->
+    <a href="#top"
+       class="back-to-top"
+       aria-label="Back to top">
+
+        ↑
+
+    </a>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js" defer></script>
+
 </body>
 </html>

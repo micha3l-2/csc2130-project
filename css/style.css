@@ -2,11 +2,11 @@
 /* =====================================================
    ESHIBINGA K SECONDARY SCHOOL
    Motto: Spring to Excellence
-   WEEK 5 - PROFESSIONAL CSS DESIGN
-   Navy Blue + Green + Modern Gradients
+   PROFESSIONAL RESPONSIVE WEBSITE DESIGN
+   Navy Blue + Green Theme
 ===================================================== */
 
-/* 1. GLOBAL DESIGN VARIABLES */
+/* 1. GLOBAL VARIABLES */
 :root {
     --navy: #14213D;
     --navy-light: #203B68;
@@ -19,25 +19,14 @@
     --muted: #718096;
     --border: #E1E7EF;
 
-    --gradient-primary: linear-gradient(
-        135deg,
-        #14213D,
-        #203B68,
-        #2F6FB2
-    );
-
-    --gradient-green: linear-gradient(
-        135deg,
-        #126B43,
-        #168B55,
-        #25B875
-    );
+    --gradient-primary: linear-gradient(135deg, #14213D, #203B68, #2F6FB2);
+    --gradient-green: linear-gradient(135deg, #126B43, #168B55, #25B875);
 
     --shadow: 0 8px 25px rgba(20, 33, 61, 0.10);
     --shadow-hover: 0 14px 35px rgba(20, 33, 61, 0.18);
 }
 
-/* 2. RESET */
+/* 2. RESET AND BODY */
 *,
 *::before,
 *::after {
@@ -58,7 +47,13 @@ body {
     background: var(--background);
 }
 
-/* 3. HEADINGS */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 3. HEADINGS AND TEXT */
 h1, h2, h3, h4, h5, h6 {
     color: var(--navy);
     line-height: 1.3;
@@ -99,7 +94,7 @@ header p {
     color: #E4ECF8;
 }
 
-/* 5. CIRCULAR SCHOOL LOGO */
+/* 5. SCHOOL LOGO */
 header img,
 .school-logo,
 .logo {
@@ -111,22 +106,21 @@ header img,
     border: 4px solid var(--white);
     background: var(--white);
     padding: 3px;
+    margin: 0 auto 12px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transition: transform 0.4s ease;
 }
 
 header img:hover,
 .school-logo:hover,
 .logo:hover {
-    transform: scale(1.08) rotate(4deg);
-    box-shadow: 0 8px 25px rgba(37, 184, 117, 0.4);
+    transform: scale(1.08);
 }
 
 /* 6. NAVIGATION */
 nav {
     background: var(--navy);
     padding: 15px 12px;
-    text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -142,18 +136,37 @@ nav a {
     font-weight: 600;
     padding: 10px 16px;
     border-radius: 6px;
-    transition: all 0.3s ease;
+    transition: 0.3s ease;
 }
 
 nav a:hover,
 nav a:focus {
     color: var(--white);
     background: var(--gradient-green);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(22, 139, 85, 0.35);
+    transform: translateY(-2px);
+    text-decoration: none;
 }
 
-/* 7. MAIN CONTENT */
+/* 7. WEEK 9 MENU BUTTON */
+#week9-menu-button {
+    display: none;
+    background: var(--gradient-green);
+    color: var(--white);
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 10px auto;
+}
+
+/* Desktop menu */
+nav#week9-menu {
+    display: flex;
+}
+
+/* 8. MAIN CONTENT */
 main {
     width: min(1100px, 92%);
     margin: 35px auto;
@@ -171,11 +184,11 @@ article {
     border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: var(--shadow);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: 0.3s ease;
 }
 
 article:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
 }
 
@@ -187,11 +200,10 @@ aside {
     border-radius: 8px;
 }
 
-/* 8. LINKS */
+/* 9. LINKS */
 a {
     color: var(--blue);
     text-decoration: none;
-    transition: color 0.3s ease;
 }
 
 a:hover {
@@ -199,7 +211,7 @@ a:hover {
     text-decoration: underline;
 }
 
-/* 9. BUTTONS */
+/* 10. BUTTONS */
 button,
 input[type="submit"],
 input[type="reset"] {
@@ -212,18 +224,23 @@ input[type="reset"] {
     font-weight: 700;
     cursor: pointer;
     margin: 5px;
-    transition: all 0.3s ease;
+    transition: 0.3s ease;
 }
 
 button:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover {
     background: var(--gradient-green);
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(22, 139, 85, 0.3);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
 }
 
-/* 10. FORMS */
+/* Preserve the special Week 9 menu button style */
+#week9-menu-button {
+    background: var(--gradient-green);
+}
+
+/* 11. FORMS */
 form {
     background: var(--white);
     padding: 28px;
@@ -263,7 +280,6 @@ textarea {
     border: 1px solid #CBD5E1;
     border-radius: 7px;
     margin-bottom: 12px;
-    transition: border 0.3s ease, box-shadow 0.3s ease;
 }
 
 input[type="text"],
@@ -290,14 +306,12 @@ input[type="checkbox"] {
     margin-right: 7px;
 }
 
-/* 11. TABLES */
+/* 12. TABLES */
 table {
     width: 100%;
     border-collapse: collapse;
     background: var(--white);
     margin: 25px 0;
-    border-radius: 10px;
-    overflow: hidden;
     box-shadow: var(--shadow);
 }
 
@@ -327,102 +341,7 @@ tr:hover {
     background: #E3F4EB;
 }
 
-/* 12. IMAGES */
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-}
-
-/* 13. FOOTER */
-footer {
-    background: var(--gradient-primary);
-    color: var(--white);
-    text-align: center;
-    padding: 30px 20px;
-    margin-top: 40px;
-    border-top: 5px solid var(--green);
-}
-
-footer p {
-    color: var(--white);
-    margin: 5px 0;
-}
-
-/* 14. HOVER EFFECTS */
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid var(--green-light);
-    outline-offset: 3px;
-}
-
-/* 15. RESPONSIVE DESIGN */
-@media (max-width: 768px) {
-    main {
-        width: 96%;
-        padding: 12px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav a {
-        padding: 9px 11px;
-        font-size: 14px;
-    }
-
-    header img,
-    .school-logo,
-    .logo {
-        width: 85px;
-        height: 85px;
-    }
-
-    form {
-        padding: 18px;
-    }
-
-    table {
-        font-size: 14px;
-    }
-
-    th, td {
-        padding: 9px;
-    }
-}
-
-/* Google Maps iframe */
-iframe {
-    border: 0;
-    max-width: 100%;
-    border-radius: 10px;
-}
-
-/* Floating back-to-top button */
-.back-to-top {
-    background: var(--gradient-green);
-    color: var(--white);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    font-size: 24px;
-    font-weight: bold;
-    box-shadow: var(--shadow);
-    transition: 0.3s ease;
-}
-
-.back-to-top:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-hover);
-}
-
-/* Homepage information cards */
+/* 13. CARDS */
 .card-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -443,20 +362,177 @@ iframe {
     box-shadow: var(--shadow-hover);
 }
 
-/* Tablet layout */
+/* 14. GALLERY */
+.gallery,
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery img,
+.gallery-container img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* 15. MEDIA AND MAPS */
+iframe {
+    border: 0;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+video,
+audio {
+    max-width: 100%;
+}
+
+/* 16. BACK TO TOP */
+.back-to-top {
+    background: var(--gradient-green);
+    color: var(--white);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: var(--white);
+    transform: translateY(-5px);
+    text-decoration: none;
+}
+
+/* 17. FOOTER */
+footer {
+    background: var(--gradient-primary);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    border-top: 5px solid var(--green);
+}
+
+footer p {
+    color: var(--white);
+    margin: 5px 0;
+}
+
+/* 18. ACCESSIBILITY */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--green-light);
+    outline-offset: 3px;
+}
+
+/* 19. TABLET RESPONSIVE DESIGN */
 @media (max-width: 1023px) {
-    .card-container {
+    .card-container,
+    .gallery,
+    .gallery-container {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Mobile layout */
-@media (max-width: 767px) {
-    .card-container {
+/* 20. MOBILE RESPONSIVE DESIGN */
+@media screen and (max-width: 767px) {
+
+    main {
+        width: 96%;
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header img,
+    .school-logo,
+    .logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* Show menu button on mobile */
+    #week9-menu-button {
+        display: block;
+        width: fit-content;
+        margin: 12px auto;
+    }
+
+    /* Hide navigation links until button is clicked */
+    nav#week9-menu {
+        display: none !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 12px;
+    }
+
+    /* Show links when JavaScript adds open class */
+    nav#week9-menu.open {
+        display: flex !important;
+    }
+
+    nav#week9-menu a {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+
+    .card-container,
+    .gallery,
+    .gallery-container {
         grid-template-columns: 1fr;
+    }
+
+    article {
+        padding: 18px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 9px;
     }
 }
 
-html {
-    scroll-behavior: smooth;
+/* 21. SMALL MOBILE DEVICES */
+@media (max-width: 400px) {
+    body {
+        font-size: 14px;
+    }
+
+    main {
+        width: 98%;
+        padding: 8px;
+    }
+
+    header {
+        padding: 18px 10px;
+    }
+
+    button {
+        max-width: 100%;
+    }
 }
