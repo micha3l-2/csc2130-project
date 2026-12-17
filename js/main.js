@@ -210,15 +210,8 @@ if (toggleButton && schoolInfo) {
 }
 
 
-// Student Registration Form Validation
 
-let registrationForm = document.getElementById("registration-form");
-
-if (registrationForm) {
-    registrationForm.addEventListener("submit", function(event) {
-        alert("Registration form submitted successfully!");
-    });
-}
+// Week 10 registration validation is implemented below.
 
 
 // ====================================
@@ -491,3 +484,261 @@ if (liveMessageInput && liveMessageOutput) {
     });
 
 }
+
+
+// ==========================================
+// WEEK 10: STUDENT REGISTRATION VALIDATION
+// ==========================================
+
+const registrationForm = document.querySelector("#registration-form");
+
+if (registrationForm) {
+
+    const fullname = document.querySelector("#fullname");
+    const admission = document.querySelector("#admission");
+    const email = document.querySelector("#email");
+    const phone = document.querySelector("#phone");
+    const dob = document.querySelector("#dob");
+    const classSelect = document.querySelector("#class");
+    const agreement = document.querySelector("#agreement");
+    const registrationMessage = document.querySelector("#registration-message");
+
+    // Display an error message
+    function showError(input, message) {
+        input.classList.add("invalid");
+
+        const errorElement = input.nextElementSibling;
+
+        if (errorElement && errorElement.classList.contains("error")) {
+            errorElement.textContent = message;
+        }
+    }
+
+    // Clear an error message
+    function clearError(input) {
+        input.classList.remove("invalid");
+
+        const errorElement = input.nextElementSibling;
+
+        if (errorElement && errorElement.classList.contains("error")) {
+            errorElement.textContent = "";
+        }
+    }
+
+    // Validate registration form
+    registrationForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let isValid = true;
+
+        const inputs = [
+            fullname, admission, email,
+            phone, dob, classSelect
+        ];
+
+        inputs.forEach(function(input) {
+            clearError(input);
+        });
+
+        document.querySelector("#gender-error").textContent = "";
+        document.querySelector("#agreement-error").textContent = "";
+        registrationMessage.textContent = "";
+
+        // Full name validation
+        if (fullname.value.trim().length < 3) {
+            showError(fullname, "Enter a full name with at least 3 characters.");
+            isValid = false;
+        }
+
+        // Admission number validation
+        if (admission.value.trim() === "") {
+            showError(admission, "Admission number is required.");
+            isValid = false;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email.value.trim())) {
+            showError(email, "Enter a valid email address.");
+            isValid = false;
+        }
+
+        // Phone validation
+        const phonePattern = /^07\d{8}$/;
+
+        if (!phonePattern.test(phone.value.trim())) {
+            showError(phone, "Enter a valid Kenyan phone number e.g. 0712345678.");
+            isValid = false;
+        }
+
+        // Date of birth validation
+        if (dob.value === "") {
+            showError(dob, "Date of birth is required.");
+            isValid = false;
+        } else if (new Date(dob.value) >= new Date()) {
+            showError(dob, "Date of birth must be in the past.");
+            isValid = false;
+        }
+
+        // Gender validation
+        const selectedGender = document.querySelector('input[name="gender"]:checked');
+
+        if (!selectedGender) {
+            document.querySelector("#gender-error").textContent =
+                "Please select your gender.";
+            isValid = false;
+        }
+
+        // Class validation
+        if (classSelect.value === "") {
+            showError(classSelect, "Please select a class.");
+            isValid = false;
+        }
+
+        // Agreement validation
+        if (!agreement.checked) {
+            document.querySelector("#agreement-error").textContent =
+                "You must confirm the information provided.";
+            isValid = false;
+        }
+
+        // Final result
+        if (isValid) {
+            registrationMessage.textContent =
+                "Registration successful! Form validation passed.";
+
+            registrationMessage.style.color = "green";
+
+            registrationForm.reset();
+        } else {
+            registrationMessage.textContent =
+                "Please correct the errors before submitting.";
+
+            registrationMessage.style.color = "red";
+        }
+
+    });
+
+   
+// Clear errors while correcting fields
+
+const fields = [
+    fullname,
+    admission,
+    email,
+    phone,
+    dob,
+    classSelect
+];
+
+fields.forEach(function(input) {
+
+    input.addEventListener("input", function() {
+        clearError(input);
+    });
+
+    input.addEventListener("change", function() {
+        clearError(input);
+    });
+
+});
+
+// Clear gender error when a gender is selected
+const genderInputs = document.querySelectorAll('input[name="gender"]');
+
+genderInputs.forEach(function(input) {
+    input.addEventListener("change", function() {
+        document.querySelector("#gender-error").textContent = "";
+    });
+});
+
+// Clear agreement error when checked
+agreement.addEventListener("change", function() {
+    if (agreement.checked) {
+        document.querySelector("#agreement-error").textContent = "";
+    }
+});
+
+}
+
+
+// ==========================================
+// WEEK 10: LOCAL STORAGE - THEME PREFERENCE
+// ==========================================
+
+const themeSelector = document.querySelector("#theme-selector");
+
+// Apply selected theme
+function applyTheme(theme) {
+    if (theme === "dark") {
+        document.body.classList.add("dark");
+    } else {
+        document.body.classList.remove("dark");
+    }
+}
+
+// Load saved theme when page opens
+if (themeSelector) {
+
+    const savedTheme = localStorage.getItem("schoolTheme");
+
+    if (savedTheme) {
+        themeSelector.value = savedTheme;
+        applyTheme(savedTheme);
+    }
+
+    // Save theme when user changes selection
+    themeSelector.addEventListener("change", function() {
+
+        const selectedTheme = themeSelector.value;
+
+        localStorage.setItem("schoolTheme", selectedTheme);
+
+        applyTheme(selectedTheme);
+
+    });
+
+}
+
+
+// ==========================================
+// WEEK 10: COOKIES - LANGUAGE PREFERENCE
+// ==========================================
+
+// Save a cookie
+function setCookie(name, value, days) {
+
+    const maxAge = days * 24 * 60 * 60;
+
+    document.cookie =
+        name + "=" + encodeURIComponent(value) +
+        "; max-age=" + maxAge +
+        "; path=/; SameSite=Lax";
+
+}
+
+// Read a cookie
+function getCookie(name) {
+
+    const cookies = document.cookie.split(";");
+
+    for (let cookie of cookies) {
+
+        const [cookieName, cookieValue] = cookie.trim().split("=");
+
+        if (cookieName === name) {
+            return decodeURIComponent(cookieValue);
+        }
+
+    }
+
+    return null;
+
+}
+
+// Save language preference
+setCookie("schoolLanguage", "en", 30);
+
+console.log(getCookie("schoolLanguage"));

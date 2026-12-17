@@ -536,3 +536,67 @@ select:focus-visible {
         max-width: 100%;
     }
 }
+
+
+/* =================================
+   WEEK 10: FORM VALIDATION STYLES
+================================= */
+
+input.invalid,
+select.invalid {
+    border: 2px solid #dc2626;
+    outline: none;
+}
+
+.error {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+#registration-message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* =================================
+   WEEK 10: DARK MODE
+================================= */
+
+body.dark {
+    background: #14213D;
+    color: #ffffff;
+}
+
+body.dark header,
+body.dark footer {
+    background: #0b1428;
+    color: #ffffff;
+}
+
+body.dark main {
+    background: #1c2d4d;
+    color: #ffffff;
+}
+
+body.dark fieldset {
+    border-color: #168B55;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #263957;
+    color: #ffffff;
+    border-color: #168B55;
+}
+
+body.dark label,
+body.dark legend,
+body.dark p {
+    color: inherit;
+}

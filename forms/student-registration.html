@@ -17,7 +17,8 @@
     </header>
 
     <main>
-        <form id="registration-form" action="#" method="POST" enctype="multipart/form-data">
+        <form id="registration-form" action="#" method="POST"
+              enctype="multipart/form-data" novalidate>
 
             <fieldset>
                 <legend>Personal Information</legend>
@@ -25,33 +26,41 @@
                 <label for="fullname">Full Name:</label>
                 <input type="text" id="fullname" name="fullname"
                        placeholder="Enter your full name" required>
+                <small class="error"></small>
                 <br><br>
 
                 <label for="admission">Admission Number:</label>
                 <input type="text" id="admission" name="admission"
                        placeholder="Enter admission number" required>
+                <small class="error"></small>
                 <br><br>
 
                 <label for="email">Email Address:</label>
                 <input type="email" id="email" name="email"
                        placeholder="example@gmail.com" required>
+                <small class="error"></small>
                 <br><br>
 
                 <label for="phone">Phone Number:</label>
                 <input type="tel" id="phone" name="phone"
                        placeholder="07XXXXXXXX" required>
+                <small class="error"></small>
                 <br><br>
 
                 <label for="dob">Date of Birth:</label>
                 <input type="date" id="dob" name="dob" required>
+                <small class="error"></small>
                 <br><br>
 
                 <p>Gender:</p>
-                <input type="radio" id="male" name="gender" value="Male" required>
+                <input type="radio" id="male" name="gender"
+                       value="Male" required>
                 <label for="male">Male</label>
 
-                <input type="radio" id="female" name="gender" value="Female">
+                <input type="radio" id="female" name="gender"
+                       value="Female">
                 <label for="female">Female</label>
+                <small class="error" id="gender-error"></small>
             </fieldset>
 
             <br>
@@ -67,22 +76,28 @@
                     <option value="Form 3">Form 3</option>
                     <option value="Form 4">Form 4</option>
                 </select>
+                <small class="error"></small>
                 <br><br>
 
                 <label for="photo">Student Photo:</label>
-                <input type="file" id="photo" name="photo" accept="image/*">
+                <input type="file" id="photo" name="photo"
+                       accept="image/*">
                 <br><br>
 
-                <input type="checkbox" id="agreement" name="agreement" required>
+                <input type="checkbox" id="agreement"
+                       name="agreement" required>
                 <label for="agreement">
                     I confirm that the information provided is correct.
                 </label>
+                <small class="error" id="agreement-error"></small>
             </fieldset>
 
             <br>
 
             <button type="submit">Register Student</button>
             <button type="reset">Clear Form</button>
+
+            <p id="registration-message" role="status"></p>
 
         </form>
     </main>
