@@ -2,7 +2,8 @@
 /* =====================================================
    ESHIBINGA K SECONDARY SCHOOL
    Motto: Spring to Excellence
-   PROFESSIONAL RESPONSIVE WEBSITE DESIGN
+   CSC2130 PROJECT
+   WEEKS 1–11
    Navy Blue + Green Theme
 ===================================================== */
 
@@ -16,7 +17,7 @@
     --white: #FFFFFF;
     --background: #F4F7FB;
     --text: #303B4A;
-    --muted: #718096;
+    --muted: #596579;
     --border: #E1E7EF;
 
     --gradient-primary: linear-gradient(135deg, #14213D, #203B68, #2F6FB2);
@@ -26,7 +27,7 @@
     --shadow-hover: 0 14px 35px rgba(20, 33, 61, 0.18);
 }
 
-/* 2. RESET AND BODY */
+/* 2. RESET */
 *,
 *::before,
 *::after {
@@ -35,6 +36,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -69,6 +71,10 @@ h2 {
     font-size: clamp(1.5rem, 3vw, 2.2rem);
 }
 
+h3 {
+    font-size: 1.3rem;
+}
+
 p {
     margin-bottom: 16px;
 }
@@ -91,7 +97,7 @@ header h3 {
 }
 
 header p {
-    color: #E4ECF8;
+    color: #FFFFFF;
 }
 
 /* 5. SCHOOL LOGO */
@@ -118,23 +124,34 @@ header img:hover,
 }
 
 /* 6. NAVIGATION */
-nav {
+.navigation-container {
     background: var(--navy);
-    padding: 15px 12px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 3px solid var(--green);
+}
+
+nav {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    border-bottom: 3px solid var(--green);
 }
 
 nav a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--white);
     text-decoration: none;
     font-weight: 600;
     padding: 10px 16px;
+    min-height: 44px;
     border-radius: 6px;
     transition: 0.3s ease;
 }
@@ -143,7 +160,6 @@ nav a:hover,
 nav a:focus {
     color: var(--white);
     background: var(--gradient-green);
-    transform: translateY(-2px);
     text-decoration: none;
 }
 
@@ -158,15 +174,30 @@ nav a:focus {
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    margin: 10px auto;
+    min-height: 44px;
 }
 
-/* Desktop menu */
-nav#week9-menu {
+/* 8. THEME SELECTOR */
+.theme-control {
     display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-/* 8. MAIN CONTENT */
+.theme-control label {
+    color: var(--white);
+    font-weight: 600;
+    margin: 0;
+}
+
+.theme-control select {
+    width: auto;
+    margin: 0;
+    min-height: 44px;
+}
+
+/* 9. MAIN CONTENT */
 main {
     width: min(1100px, 92%);
     margin: 35px auto;
@@ -200,18 +231,18 @@ aside {
     border-radius: 8px;
 }
 
-/* 9. LINKS */
+/* 10. LINKS */
 a {
-    color: var(--blue);
-    text-decoration: none;
+    color: #205A91;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 a:hover {
-    color: var(--green);
-    text-decoration: underline;
+    color: #126B43;
 }
 
-/* 10. BUTTONS */
+/* 11. BUTTONS */
 button,
 input[type="submit"],
 input[type="reset"] {
@@ -220,10 +251,11 @@ input[type="reset"] {
     padding: 12px 24px;
     border: none;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     margin: 5px;
+    min-height: 44px;
     transition: 0.3s ease;
 }
 
@@ -231,16 +263,14 @@ button:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover {
     background: var(--gradient-green);
-    transform: translateY(-2px);
     box-shadow: var(--shadow);
 }
 
-/* Preserve the special Week 9 menu button style */
 #week9-menu-button {
     background: var(--gradient-green);
 }
 
-/* 11. FORMS */
+/* 12. FORMS */
 form {
     background: var(--white);
     padding: 28px;
@@ -275,11 +305,12 @@ input,
 select,
 textarea {
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     padding: 12px;
     border: 1px solid #CBD5E1;
     border-radius: 7px;
     margin-bottom: 12px;
+    max-width: 100%;
 }
 
 input[type="text"],
@@ -292,21 +323,17 @@ textarea {
     width: 100%;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(22, 139, 85, 0.13);
-}
-
 input[type="radio"],
 input[type="checkbox"] {
     width: auto;
     margin-right: 7px;
 }
 
-/* 12. TABLES */
+textarea {
+    resize: vertical;
+}
+
+/* 13. TABLES */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -341,7 +368,7 @@ tr:hover {
     background: #E3F4EB;
 }
 
-/* 13. CARDS */
+/* 14. CARDS */
 .card-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -362,7 +389,7 @@ tr:hover {
     box-shadow: var(--shadow-hover);
 }
 
-/* 14. GALLERY */
+/* 15. GALLERY */
 .gallery,
 .gallery-container {
     display: grid;
@@ -378,7 +405,7 @@ tr:hover {
     border-radius: 10px;
 }
 
-/* 15. MEDIA AND MAPS */
+/* 16. MEDIA AND MAPS */
 iframe {
     border: 0;
     max-width: 100%;
@@ -390,7 +417,7 @@ audio {
     max-width: 100%;
 }
 
-/* 16. BACK TO TOP */
+/* 17. BACK TO TOP */
 .back-to-top {
     background: var(--gradient-green);
     color: var(--white);
@@ -404,15 +431,15 @@ audio {
     font-weight: bold;
     box-shadow: var(--shadow);
     transition: 0.3s ease;
+    text-decoration: none;
 }
 
 .back-to-top:hover {
     color: var(--white);
     transform: translateY(-5px);
-    text-decoration: none;
 }
 
-/* 17. FOOTER */
+/* 18. FOOTER */
 footer {
     background: var(--gradient-primary);
     color: var(--white);
@@ -427,17 +454,117 @@ footer p {
     margin: 5px 0;
 }
 
-/* 18. ACCESSIBILITY */
+/* 19. ACCESSIBILITY: KEYBOARD FOCUS */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-    outline: 3px solid var(--green-light);
+    outline: 3px solid #126B43;
     outline-offset: 3px;
 }
 
-/* 19. TABLET RESPONSIVE DESIGN */
+/* 20. SKIP TO MAIN CONTENT */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: #126B43;
+    color: #FFFFFF;
+    padding: 12px 18px;
+    z-index: 1000;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 10px;
+    color: #FFFFFF;
+}
+
+/* 21. WEEK 10: FORM VALIDATION */
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border: 2px solid #B91C1C;
+}
+
+.error {
+    display: block;
+    color: #B91C1C;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+#registration-message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 22. WEEK 10: DARK MODE */
+body.dark {
+    background: #14213D;
+    color: #FFFFFF;
+}
+
+body.dark header,
+body.dark footer {
+    background: #0B1428;
+    color: #FFFFFF;
+}
+
+body.dark main {
+    background: #1C2D4D;
+    color: #FFFFFF;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark h5,
+body.dark h6,
+body.dark p {
+    color: #FFFFFF;
+}
+
+body.dark article,
+body.dark .card,
+body.dark form {
+    background: #203B68;
+    color: #FFFFFF;
+    border-color: #456080;
+}
+
+body.dark label,
+body.dark legend {
+    color: #FFFFFF;
+}
+
+body.dark fieldset {
+    border-color: #168B55;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #263957;
+    color: #FFFFFF;
+    border-color: #168B55;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #D1D5DB;
+}
+
+body.dark .navigation-container {
+    background: #0B1428;
+}
+
+/* 23. WEEK 11: ACCESSIBLE RESPONSIVE DESIGN */
 @media (max-width: 1023px) {
     .card-container,
     .gallery,
@@ -446,9 +573,8 @@ select:focus-visible {
     }
 }
 
-/* 20. MOBILE RESPONSIVE DESIGN */
+/* 24. MOBILE RESPONSIVE DESIGN */
 @media screen and (max-width: 767px) {
-
     main {
         width: 96%;
         padding: 12px;
@@ -466,23 +592,21 @@ select:focus-visible {
         height: 85px;
     }
 
-    /* Show menu button on mobile */
     #week9-menu-button {
         display: block;
         width: fit-content;
         margin: 12px auto;
     }
 
-    /* Hide navigation links until button is clicked */
     nav#week9-menu {
         display: none !important;
         flex-direction: column;
         align-items: stretch;
         gap: 5px;
         padding: 12px;
+        width: 100%;
     }
 
-    /* Show links when JavaScript adds open class */
     nav#week9-menu.open {
         display: flex !important;
     }
@@ -493,21 +617,29 @@ select:focus-visible {
         width: 100%;
     }
 
+    .navigation-container {
+        flex-direction: column;
+    }
+
+    .theme-control {
+        justify-content: center;
+    }
+
     .card-container,
     .gallery,
     .gallery-container {
         grid-template-columns: 1fr;
     }
 
-    article {
-        padding: 18px;
-    }
-
+    article,
     form {
         padding: 18px;
     }
 
     table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
         font-size: 14px;
     }
 
@@ -517,10 +649,10 @@ select:focus-visible {
     }
 }
 
-/* 21. SMALL MOBILE DEVICES */
+/* 25. SMALL MOBILE DEVICES */
 @media (max-width: 400px) {
     body {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     main {
@@ -534,69 +666,18 @@ select:focus-visible {
 
     button {
         max-width: 100%;
+        padding: 12px 16px;
     }
 }
 
-
-/* =================================
-   WEEK 10: FORM VALIDATION STYLES
-================================= */
-
-input.invalid,
-select.invalid {
-    border: 2px solid #dc2626;
-    outline: none;
-}
-
-.error {
-    display: block;
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: 5px;
-    font-weight: 500;
-}
-
-#registration-message {
-    margin-top: 15px;
-    font-weight: bold;
-    text-align: center;
-}
-
-
-/* =================================
-   WEEK 10: DARK MODE
-================================= */
-
-body.dark {
-    background: #14213D;
-    color: #ffffff;
-}
-
-body.dark header,
-body.dark footer {
-    background: #0b1428;
-    color: #ffffff;
-}
-
-body.dark main {
-    background: #1c2d4d;
-    color: #ffffff;
-}
-
-body.dark fieldset {
-    border-color: #168B55;
-}
-
-body.dark input,
-body.dark select,
-body.dark textarea {
-    background: #263957;
-    color: #ffffff;
-    border-color: #168B55;
-}
-
-body.dark label,
-body.dark legend,
-body.dark p {
-    color: inherit;
+/* 26. REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

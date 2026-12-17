@@ -15,12 +15,16 @@
 
 <body id="top">
 
+    <!-- WEEK 11: SKIP LINK FOR KEYBOARD USERS -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- HEADER -->
     <header class="school-header">
 
-        <img src="images/logo.png"
-             alt="Eshibinga K Secondary School Logo"
-             class="school-logo">
+        <img
+            src="images/logo.png"
+            alt="Eshibinga K Secondary School Logo"
+            class="school-logo">
 
         <h1 id="school-heading">
             Welcome to Eshibinga K Secondary School
@@ -33,9 +37,9 @@
             Click Me
         </button>
 
-        <p id="welcome-message"></p>
+        <p id="welcome-message" role="status" aria-live="polite"></p>
 
-        <button id="toggle-button" type="button">
+        <button id="toggle-button" type="button" aria-controls="school-info">
             Show/Hide School Information
         </button>
 
@@ -46,58 +50,52 @@
 
     </header>
 
+    <!-- WEEK 9: RESPONSIVE NAVIGATION + WEEK 10: THEME SELECTOR -->
+    <div class="navigation-container">
 
-   
-<!-- WEEK 9: RESPONSIVE NAVIGATION + WEEK 10: THEME SELECTOR -->
+        <button
+            id="week9-menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="week9-menu">
 
-<div class="navigation-container">
+            ☰ Menu
 
-    <button
-        id="week9-menu-button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="week9-menu">
+        </button>
 
-        ☰ Menu
+        <nav id="week9-menu" aria-label="Main navigation">
 
-    </button>
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
 
-    <nav id="week9-menu">
+        </nav>
 
-        <a href="index.html">Home</a>
+        <div class="theme-control">
 
-        <a href="about.html">About</a>
+            <label for="theme-selector">Website Theme:</label>
 
-        <a href="contact.html">Contact</a>
+            <select id="theme-selector">
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+            </select>
 
-    </nav>
-
-    <div class="theme-control">
-
-        <label for="theme-selector">Website Theme:</label>
-
-        <select id="theme-selector">
-            <option value="light">Light Mode</option>
-            <option value="dark">Dark Mode</option>
-        </select>
+        </div>
 
     </div>
 
-</div>
-
-
-
     <!-- MAIN CONTENT -->
-    <main>
+    <main id="main-content">
 
         <!-- SCHOOL BANNER -->
-        <section>
+        <section aria-labelledby="welcome-heading">
 
-            <img src="images/school-banner.jpg"
-                 alt="Eshibinga K Secondary School campus and students"
-                 loading="lazy">
+            <img
+                src="images/school-banner.jpg"
+                alt="Eshibinga K Secondary School campus and students"
+                loading="lazy">
 
-            <h2>Welcome</h2>
+            <h2 id="welcome-heading">Welcome</h2>
 
             <p>
                 The School Management System is a web-based application
@@ -112,11 +110,10 @@
 
         </section>
 
-
         <!-- PROJECT FEATURES -->
-        <section>
+        <section aria-labelledby="features-heading">
 
-            <h2>Project Features</h2>
+            <h2 id="features-heading">Project Features</h2>
 
             <ul>
                 <li>Student Management</li>
@@ -128,19 +125,21 @@
 
         </section>
 
-
         <!-- SCHOOL INTRODUCTION VIDEO -->
-        <section>
+        <section aria-labelledby="video-heading">
 
-            <h2>School Introduction Video</h2>
+            <h2 id="video-heading">School Introduction Video</h2>
 
-            <video controls
-                   width="640"
-                   height="360"
-                   poster="images/school-banner.jpg">
+            <video
+                controls
+                width="640"
+                height="360"
+                poster="images/school-banner.jpg"
+                aria-label="Eshibinga K Secondary School introduction video">
 
-                <source src="videos/school-introduction.mp4"
-                        type="video/mp4">
+                <source
+                    src="videos/school-introduction.mp4"
+                    type="video/mp4">
 
                 Your browser does not support the video element.
 
@@ -148,89 +147,74 @@
 
         </section>
 
-
         <!-- SCHOOL UPDATES -->
-        <section class="card-section">
+        <section class="card-section" aria-labelledby="updates-heading">
 
-            <h2>School Updates</h2>
+            <h2 id="updates-heading">School Updates</h2>
 
             <div class="card-container">
 
                 <article class="card">
-
                     <h3>Latest News</h3>
-
                     <p>
                         Stay updated with the latest news and achievements
                         from Eshibinga K Secondary School.
                     </p>
-
                 </article>
 
-
                 <article class="card">
-
                     <h3>Upcoming Events</h3>
-
                     <p>
                         Discover upcoming school activities, meetings,
                         competitions and important dates.
                     </p>
-
                 </article>
 
-
                 <article class="card">
-
                     <h3>Announcements</h3>
-
                     <p>
                         Read important notices and announcements
                         from the school administration.
                     </p>
-
                 </article>
 
             </div>
 
         </section>
 
-
         <!-- WEEK 8: STUDENT INTERACTION -->
-        <section class="card-section">
+        <section class="card-section" aria-labelledby="interaction-heading">
 
-            <h2>Student Interaction</h2>
+            <h2 id="interaction-heading">Student Interaction</h2>
 
             <button id="week8-welcome-button" type="button">
                 Click to Welcome Students
             </button>
 
-            <p id="week8-welcome-message"></p>
-
+            <p id="week8-welcome-message" role="status" aria-live="polite"></p>
 
             <!-- WEEK 8: LIVE CHARACTER COUNTER -->
             <h3>Write a Message</h3>
 
+            <label for="week8-message-input">Your Message:</label>
+
             <textarea
                 id="week8-message-input"
                 placeholder="Write your message here..."
-                rows="4">
-            </textarea>
+                rows="4"></textarea>
 
             <p>
                 Characters:
-                <span id="week8-character-count">0</span>
+                <span id="week8-character-count" aria-live="polite">0</span>
             </p>
-
 
             <!-- WEEK 8: FEEDBACK FORM -->
             <h3>Student Feedback Form</h3>
 
             <form id="week8-feedback-form">
 
-                <label for="week8-student-name">
-                    Student Name:
-                </label>
+                <label for="week8-student-name">Student Name:</label>
+                <label for="week8-message-input">Write your message:</label>
 
                 <input
                     type="text"
@@ -244,59 +228,67 @@
 
             </form>
 
-            <p id="week8-form-message"></p>
+            <p id="week8-form-message" role="status" aria-live="polite"></p>
 
         </section>
-    
-    <!-- Week 9: Add and Remove Tasks -->
-    <section>
-        <h2>Week 9: Student Task List</h2>
 
-        <input
-            type="text"
-            id="week9-task-input"
-            placeholder="Enter a task"
-        >
+        <!-- WEEK 9: ADD AND REMOVE TASKS -->
+        <section aria-labelledby="tasks-heading">
 
-        <button id="week9-add-task-button" type="button">
-            Add Task
-        </button>
+            <h2 id="tasks-heading">Week 9: Student Task List</h2>
 
-        <ul id="week9-task-list"></ul>
-    </section>
-    <!-- Week 9: Live Message Updates -->
-<section>
-    <h2>Week 9: Live Message Preview</h2>
+            <label for="week9-task-input">Enter a student task:</label>
 
-    <label for="week9-live-message-input">
-        Type your message:
-    </label>
+            <label for="week9-task-input">Enter a task:</label>
 
-    <textarea
-        id="week9-live-message-input"
-        rows="4"
-        placeholder="Start typing your message..."
-    ></textarea>
+            <input
+                type="text"
+                id="week9-task-input"
+                placeholder="Enter a task">
 
-    <h3>Message Preview:</h3>
+            <button id="week9-add-task-button" type="button">
+                Add Task
+            </button>
 
-    <p id="week9-live-message-output">
-        Your message will appear here.
-    </p>
-</section>
+            <ul id="week9-task-list"></ul>
+
+        </section>
+
+        <!-- WEEK 9: LIVE MESSAGE UPDATES -->
+        <section aria-labelledby="preview-heading">
+
+            <h2 id="preview-heading">Week 9: Live Message Preview</h2>
+
+            <label for="week9-live-message-input">
+                Type your message:
+            </label>
+
+            <textarea
+                id="week9-live-message-input"
+                rows="4"
+                placeholder="Start typing your message..."></textarea>
+
+            <h3>Message Preview:</h3>
+
+            <p
+                id="week9-live-message-output"
+                aria-live="polite">
+                Your message will appear here.
+            </p>
+
+        </section>
 
     </main>
 
-
     <!-- BACK TO TOP -->
-    <a href="#top"
-       class="back-to-top"
-       aria-label="Back to top">
+    <a
+        href="#top"
+        class="back-to-top"
+        aria-label="Back to top">
 
         ↑
 
     </a>
-
 
     <!-- JAVASCRIPT -->
     <script src="js/main.js" defer></script>

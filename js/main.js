@@ -1,7 +1,7 @@
 
 // =====================================================
 // ESHIBINGA K SECONDARY SCHOOL
-// JAVASCRIPT PRACTICALS - WEEKS 7, 8 AND 9
+// JAVASCRIPT PRACTICALS - WEEKS 7, 8, 9, 10 AND 11
 // =====================================================
 
 
@@ -9,24 +9,18 @@
 // WEEK 7: JAVASCRIPT FUNDAMENTALS
 // ====================================
 
-// My first JavaScript program
-
 console.log("Hello, Kibabii!");
 console.log("Welcome to Eshibinga K Secondary School.");
 console.log("Spring to Excellence!");
 
-
-// JavaScript Variables
-
+// Variables
 let studentName = "Michael";
 const schoolName = "Eshibinga K Secondary School";
 
 console.log(studentName);
 console.log(schoolName);
 
-
-// JavaScript Data Types
-
+// Data Types
 let studentAge = 20;
 let isStudent = true;
 let course = "Computer Science";
@@ -35,9 +29,7 @@ console.log(typeof studentAge);
 console.log(typeof isStudent);
 console.log(typeof course);
 
-
-// JavaScript Arithmetic Operators
-
+// Arithmetic Operators
 let firstNumber = 20;
 let secondNumber = 10;
 
@@ -47,9 +39,7 @@ console.log(firstNumber * secondNumber);
 console.log(firstNumber / secondNumber);
 console.log(firstNumber % secondNumber);
 
-
-// JavaScript Comparison Operators
-
+// Comparison Operators
 let age = 20;
 
 console.log(age > 18);
@@ -58,9 +48,7 @@ console.log(age == 20);
 console.log(age != 20);
 console.log(age >= 20);
 
-
-// JavaScript Logical Operators
-
+// Logical Operators
 let hasAdmission = true;
 let hasPaidFees = false;
 
@@ -68,9 +56,7 @@ console.log(hasAdmission && hasPaidFees);
 console.log(hasAdmission || hasPaidFees);
 console.log(!hasAdmission);
 
-
-// JavaScript If and Else
-
+// If and Else
 let studentMarks = 75;
 
 if (studentMarks >= 50) {
@@ -79,9 +65,7 @@ if (studentMarks >= 50) {
     console.log("Sorry! You have failed.");
 }
 
-
 // Student Grading System
-
 let marks = 45;
 
 if (marks >= 80) {
@@ -96,38 +80,29 @@ if (marks >= 80) {
     console.log("Grade E - Fail");
 }
 
-
-// JavaScript Switch Statement
-
+// Switch Statement
 let day = 2;
 
 switch (day) {
     case 1:
         console.log("Monday");
         break;
-
     case 2:
         console.log("Tuesday");
         break;
-
     case 3:
         console.log("Wednesday");
         break;
-
     default:
         console.log("Invalid day");
 }
 
-
-// JavaScript For Loop
-
+// For Loop
 for (let i = 1; i <= 5; i++) {
     console.log("Student number: " + i);
 }
 
-
-// JavaScript While Loop
-
+// While Loop
 let count = 1;
 
 while (count <= 5) {
@@ -135,18 +110,13 @@ while (count <= 5) {
     count++;
 }
 
-
-// JavaScript Functions
-
+// Functions
 function welcomeStudent() {
     console.log("Welcome to Eshibinga K Secondary School!");
     console.log("Spring to Excellence!");
 }
 
 welcomeStudent();
-
-
-// Function with a Parameter
 
 function greetStudent(name) {
     console.log("Hello, " + name + "!");
@@ -156,15 +126,11 @@ greetStudent("Michael");
 greetStudent("Brian");
 greetStudent("Sandra");
 
-
-// Function with Return
-
 function addNumbers(a, b) {
     return a + b;
 }
 
 let answer = addNumbers(20, 30);
-
 console.log("The answer is: " + answer);
 
 
@@ -172,7 +138,7 @@ console.log("The answer is: " + answer);
 // WEEK 7: DOM MANIPULATION
 // ====================================
 
-let heading = document.getElementById("school-heading");
+const heading = document.getElementById("school-heading");
 
 if (heading) {
     heading.textContent = "Welcome to Our School Website!";
@@ -180,38 +146,30 @@ if (heading) {
     heading.style.textAlign = "center";
 }
 
-
-// JavaScript Button Click Event
-
-let button = document.getElementById("welcome-button");
-let message = document.getElementById("welcome-message");
+const button = document.getElementById("welcome-button");
+const message = document.getElementById("welcome-message");
 
 if (button && message) {
-    button.addEventListener("click", function() {
+    button.addEventListener("click", function () {
         message.textContent =
             "Welcome to Eshibinga K Secondary School! Spring to Excellence!";
     });
 }
 
-
 // Show and Hide School Information
-
-let toggleButton = document.getElementById("toggle-button");
-let schoolInfo = document.getElementById("school-info");
+const toggleButton = document.getElementById("toggle-button");
+const schoolInfo = document.getElementById("school-info");
 
 if (toggleButton && schoolInfo) {
-    toggleButton.addEventListener("click", function() {
-        if (schoolInfo.style.display === "none") {
-            schoolInfo.style.display = "block";
-        } else {
-            schoolInfo.style.display = "none";
-        }
+    toggleButton.addEventListener("click", function () {
+        const isHidden = schoolInfo.style.display === "none";
+
+        schoolInfo.style.display = isHidden ? "block" : "none";
+        toggleButton.setAttribute("aria-expanded", String(isHidden));
     });
+
+    toggleButton.setAttribute("aria-expanded", "true");
 }
-
-
-
-// Week 10 registration validation is implemented below.
 
 
 // ====================================
@@ -241,7 +199,7 @@ let week8Students = ["Michael", "Brian", "Sandra", "Edwin"];
 
 console.log("Student List:");
 
-week8Students.forEach(function(student) {
+week8Students.forEach(function (student) {
     console.log(student);
 });
 
@@ -253,24 +211,12 @@ console.log("Total Students: " + week8Students.length);
 // ====================================
 
 let week8StudentRecords = [
-    {
-        name: "Michael",
-        admission: "001",
-        marks: 80
-    },
-    {
-        name: "Brian",
-        admission: "002",
-        marks: 75
-    },
-    {
-        name: "Sandra",
-        admission: "003",
-        marks: 90
-    }
+    { name: "Michael", admission: "001", marks: 80 },
+    { name: "Brian", admission: "002", marks: 75 },
+    { name: "Sandra", admission: "003", marks: 90 }
 ];
 
-week8StudentRecords.forEach(function(student) {
+week8StudentRecords.forEach(function (student) {
     console.log("Name: " + student.name);
     console.log("Admission: " + student.admission);
     console.log("Marks: " + student.marks);
@@ -281,14 +227,14 @@ week8StudentRecords.forEach(function(student) {
 // WEEK 8: CLICK EVENT
 // ====================================
 
-let week8WelcomeButton =
+const week8WelcomeButton =
     document.getElementById("week8-welcome-button");
 
-let week8WelcomeMessage =
+const week8WelcomeMessage =
     document.getElementById("week8-welcome-message");
 
 if (week8WelcomeButton && week8WelcomeMessage) {
-    week8WelcomeButton.addEventListener("click", function() {
+    week8WelcomeButton.addEventListener("click", function () {
         week8WelcomeMessage.textContent =
             "Welcome to Eshibinga K Secondary School! Spring to Excellence!";
     });
@@ -299,14 +245,14 @@ if (week8WelcomeButton && week8WelcomeMessage) {
 // WEEK 8: LIVE CHARACTER COUNTER
 // ====================================
 
-let week8MessageInput =
+const week8MessageInput =
     document.getElementById("week8-message-input");
 
-let week8CharacterCount =
+const week8CharacterCount =
     document.getElementById("week8-character-count");
 
 if (week8MessageInput && week8CharacterCount) {
-    week8MessageInput.addEventListener("input", function() {
+    week8MessageInput.addEventListener("input", function () {
         week8CharacterCount.textContent =
             week8MessageInput.value.length;
     });
@@ -317,33 +263,45 @@ if (week8MessageInput && week8CharacterCount) {
 // WEEK 8: FORM SUBMIT EVENT
 // ====================================
 
-let week8FeedbackForm =
+const week8FeedbackForm =
     document.getElementById("week8-feedback-form");
 
-let week8StudentName =
+const week8StudentName =
     document.getElementById("week8-student-name");
 
-let week8FormMessage =
+const week8FormMessage =
     document.getElementById("week8-form-message");
 
 if (week8FeedbackForm && week8StudentName && week8FormMessage) {
-    week8FeedbackForm.addEventListener("submit", function(event) {
+
+    week8FeedbackForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
+        const name = week8StudentName.value.trim();
+
+        if (name.length < 2 || name.length > 60) {
+            week8FormMessage.textContent =
+                "Please enter a valid name between 2 and 60 characters.";
+            week8FormMessage.setAttribute("role", "alert");
+            week8StudentName.focus();
+            return;
+        }
+
         week8FormMessage.textContent =
-            "Thank you, " + week8StudentName.value +
+            "Thank you, " + name +
             "! Your feedback has been submitted successfully.";
+
+        week8FormMessage.setAttribute("role", "status");
 
         week8FeedbackForm.reset();
     });
+
 }
 
 
 // ====================================
 // WEEK 9: DOM MANIPULATION
 // ====================================
-
-// Selecting elements using querySelector()
 
 const week9Heading = document.querySelector("#school-heading");
 
@@ -365,47 +323,42 @@ const week9Menu =
 
 if (week9MenuButton && week9Menu) {
 
-    // Start with the menu closed on mobile
-    week9MenuButton.setAttribute("aria-expanded", "false");
+    function closeWeek9Menu() {
+        week9Menu.classList.remove("open");
+        week9MenuButton.setAttribute("aria-expanded", "false");
+    }
 
-    week9MenuButton.addEventListener("click", function() {
-
-        // Add or remove the open class
+    week9MenuButton.addEventListener("click", function () {
         const isMenuOpen = week9Menu.classList.toggle("open");
 
-        // Update accessibility state
         week9MenuButton.setAttribute(
             "aria-expanded",
             String(isMenuOpen)
         );
-
-        console.log("Menu open:", isMenuOpen);
     });
 
-
-    // Close the menu after selecting a navigation link on mobile
     const week9MenuLinks = week9Menu.querySelectorAll("a");
 
-    week9MenuLinks.forEach(function(link) {
-
-        link.addEventListener("click", function() {
-
+    week9MenuLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
             if (window.innerWidth <= 767) {
-                week9Menu.classList.remove("open");
-
-                week9MenuButton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                closeWeek9Menu();
             }
-
         });
+    });
 
+    // Close menu using Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" &&
+            week9Menu.classList.contains("open")) {
+
+            closeWeek9Menu();
+            week9MenuButton.focus();
+        }
     });
 
 }
 
-console.log("Week 7, Week 8 and Week 9 JavaScript loaded successfully!");
 
 // ====================================
 // WEEK 9: ADD AND REMOVE TASKS
@@ -417,44 +370,50 @@ const taskList = document.querySelector("#week9-task-list");
 
 if (taskInput && addTaskButton && taskList) {
 
-    addTaskButton.addEventListener("click", function() {
+    addTaskButton.addEventListener("click", function () {
 
         const taskText = taskInput.value.trim();
 
         if (taskText === "") {
             alert("Please enter a task!");
+            taskInput.focus();
             return;
         }
 
-        // Create a new list item
+        if (taskText.length > 100) {
+            alert("Task must not exceed 100 characters.");
+            taskInput.focus();
+            return;
+        }
+
+        // Create list item safely
         const listItem = document.createElement("li");
 
-        // Add task text
         const taskName = document.createElement("span");
+
+        // SECURITY: Use textContent instead of innerHTML
         taskName.textContent = taskText;
 
-        // Create remove button
         const removeButton = document.createElement("button");
+
         removeButton.textContent = "Remove";
         removeButton.type = "button";
 
-        // Remove task when button is clicked
-        removeButton.addEventListener("click", function() {
+        removeButton.addEventListener("click", function () {
             listItem.remove();
         });
 
-        // Add elements to the list item
         listItem.appendChild(taskName);
         listItem.appendChild(removeButton);
 
-        // Add list item to the page
         taskList.appendChild(listItem);
 
-        // Clear input
         taskInput.value = "";
+        taskInput.focus();
     });
 
 }
+
 
 // ====================================
 // WEEK 9: LIVE MESSAGE UPDATES
@@ -470,10 +429,11 @@ const liveMessageOutput = document.querySelector(
 
 if (liveMessageInput && liveMessageOutput) {
 
-    liveMessageInput.addEventListener("input", function() {
+    liveMessageInput.addEventListener("input", function () {
 
         const message = liveMessageInput.value;
 
+        // SECURITY: Display user input as text, not HTML
         if (message.trim() === "") {
             liveMessageOutput.textContent =
                 "Your message will appear here.";
@@ -490,7 +450,8 @@ if (liveMessageInput && liveMessageOutput) {
 // WEEK 10: STUDENT REGISTRATION VALIDATION
 // ==========================================
 
-const registrationForm = document.querySelector("#registration-form");
+const registrationForm =
+    document.querySelector("#registration-form");
 
 if (registrationForm) {
 
@@ -501,20 +462,23 @@ if (registrationForm) {
     const dob = document.querySelector("#dob");
     const classSelect = document.querySelector("#class");
     const agreement = document.querySelector("#agreement");
-    const registrationMessage = document.querySelector("#registration-message");
 
-    // Display an error message
-    function showError(input, message) {
+    const registrationMessage =
+        document.querySelector("#registration-message");
+
+    const genderError = document.querySelector("#gender-error");
+    const agreementError = document.querySelector("#agreement-error");
+
+    function showError(input, errorMessage) {
         input.classList.add("invalid");
 
         const errorElement = input.nextElementSibling;
 
         if (errorElement && errorElement.classList.contains("error")) {
-            errorElement.textContent = message;
+            errorElement.textContent = errorMessage;
         }
     }
 
-    // Clear an error message
     function clearError(input) {
         input.classList.remove("invalid");
 
@@ -525,39 +489,43 @@ if (registrationForm) {
         }
     }
 
-    // Validate registration form
-    registrationForm.addEventListener("submit", function(event) {
+    registrationForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
         let isValid = true;
 
         const inputs = [
-            fullname, admission, email,
-            phone, dob, classSelect
+            fullname,
+            admission,
+            email,
+            phone,
+            dob,
+            classSelect
         ];
 
-        inputs.forEach(function(input) {
+        inputs.forEach(function (input) {
             clearError(input);
         });
 
-        document.querySelector("#gender-error").textContent = "";
-        document.querySelector("#agreement-error").textContent = "";
+        if (genderError) genderError.textContent = "";
+        if (agreementError) agreementError.textContent = "";
+
         registrationMessage.textContent = "";
 
-        // Full name validation
+        // Full name
         if (fullname.value.trim().length < 3) {
-            showError(fullname, "Enter a full name with at least 3 characters.");
+            showError(fullname, "Enter at least 3 characters.");
             isValid = false;
         }
 
-        // Admission number validation
+        // Admission number
         if (admission.value.trim() === "") {
             showError(admission, "Admission number is required.");
             isValid = false;
         }
 
-        // Email validation
+        // Email
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailPattern.test(email.value.trim())) {
@@ -565,101 +533,108 @@ if (registrationForm) {
             isValid = false;
         }
 
-        // Phone validation
-        const phonePattern = /^07\d{8}$/;
+        // Kenyan phone number
+        const phonePattern = /^0[17][0-9]{8}$/;
 
         if (!phonePattern.test(phone.value.trim())) {
-            showError(phone, "Enter a valid Kenyan phone number e.g. 0712345678.");
+            showError(phone, "Enter a valid Kenyan phone number.");
             isValid = false;
         }
 
-        // Date of birth validation
+        // Date of birth
         if (dob.value === "") {
             showError(dob, "Date of birth is required.");
             isValid = false;
+
         } else if (new Date(dob.value) >= new Date()) {
             showError(dob, "Date of birth must be in the past.");
             isValid = false;
         }
 
-        // Gender validation
-        const selectedGender = document.querySelector('input[name="gender"]:checked');
+        // Gender
+        const selectedGender =
+            document.querySelector('input[name="gender"]:checked');
 
         if (!selectedGender) {
-            document.querySelector("#gender-error").textContent =
-                "Please select your gender.";
+            if (genderError) {
+                genderError.textContent = "Please select your gender.";
+            }
+
             isValid = false;
         }
 
-        // Class validation
+        // Class
         if (classSelect.value === "") {
             showError(classSelect, "Please select a class.");
             isValid = false;
         }
 
-        // Agreement validation
+        // Agreement
         if (!agreement.checked) {
-            document.querySelector("#agreement-error").textContent =
-                "You must confirm the information provided.";
+            if (agreementError) {
+                agreementError.textContent =
+                    "You must confirm the information provided.";
+            }
+
             isValid = false;
         }
 
-        // Final result
         if (isValid) {
+
             registrationMessage.textContent =
                 "Registration successful! Form validation passed.";
 
             registrationMessage.style.color = "green";
 
             registrationForm.reset();
+
         } else {
+
             registrationMessage.textContent =
                 "Please correct the errors before submitting.";
 
             registrationMessage.style.color = "red";
+
+            registrationMessage.setAttribute("role", "alert");
         }
 
     });
 
-   
-// Clear errors while correcting fields
+    const fields = [
+        fullname,
+        admission,
+        email,
+        phone,
+        dob,
+        classSelect
+    ];
 
-const fields = [
-    fullname,
-    admission,
-    email,
-    phone,
-    dob,
-    classSelect
-];
+    fields.forEach(function (input) {
 
-fields.forEach(function(input) {
+        input.addEventListener("input", function () {
+            clearError(input);
+        });
 
-    input.addEventListener("input", function() {
-        clearError(input);
+        input.addEventListener("change", function () {
+            clearError(input);
+        });
+
     });
 
-    input.addEventListener("change", function() {
-        clearError(input);
+    const genderInputs =
+        document.querySelectorAll('input[name="gender"]');
+
+    genderInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+            if (genderError) genderError.textContent = "";
+        });
     });
 
-});
-
-// Clear gender error when a gender is selected
-const genderInputs = document.querySelectorAll('input[name="gender"]');
-
-genderInputs.forEach(function(input) {
-    input.addEventListener("change", function() {
-        document.querySelector("#gender-error").textContent = "";
+    agreement.addEventListener("change", function () {
+        if (agreement.checked && agreementError) {
+            agreementError.textContent = "";
+        }
     });
-});
-
-// Clear agreement error when checked
-agreement.addEventListener("change", function() {
-    if (agreement.checked) {
-        document.querySelector("#agreement-error").textContent = "";
-    }
-});
 
 }
 
@@ -670,27 +645,26 @@ agreement.addEventListener("change", function() {
 
 const themeSelector = document.querySelector("#theme-selector");
 
-// Apply selected theme
 function applyTheme(theme) {
+
     if (theme === "dark") {
         document.body.classList.add("dark");
     } else {
         document.body.classList.remove("dark");
     }
+
 }
 
-// Load saved theme when page opens
 if (themeSelector) {
 
     const savedTheme = localStorage.getItem("schoolTheme");
 
-    if (savedTheme) {
+    if (savedTheme === "dark" || savedTheme === "light") {
         themeSelector.value = savedTheme;
         applyTheme(savedTheme);
     }
 
-    // Save theme when user changes selection
-    themeSelector.addEventListener("change", function() {
+    themeSelector.addEventListener("change", function () {
 
         const selectedTheme = themeSelector.value;
 
@@ -707,7 +681,6 @@ if (themeSelector) {
 // WEEK 10: COOKIES - LANGUAGE PREFERENCE
 // ==========================================
 
-// Save a cookie
 function setCookie(name, value, days) {
 
     const maxAge = days * 24 * 60 * 60;
@@ -719,14 +692,17 @@ function setCookie(name, value, days) {
 
 }
 
-// Read a cookie
 function getCookie(name) {
 
     const cookies = document.cookie.split(";");
 
     for (let cookie of cookies) {
 
-        const [cookieName, cookieValue] = cookie.trim().split("=");
+        const separatorIndex = cookie.indexOf("=");
+
+        const cookieName = cookie.substring(0, separatorIndex).trim();
+
+        const cookieValue = cookie.substring(separatorIndex + 1);
 
         if (cookieName === name) {
             return decodeURIComponent(cookieValue);
@@ -738,7 +714,27 @@ function getCookie(name) {
 
 }
 
-// Save language preference
+// Language preference demonstration
 setCookie("schoolLanguage", "en", 30);
 
-console.log(getCookie("schoolLanguage"));
+console.log("Saved language:", getCookie("schoolLanguage"));
+
+
+// ==========================================
+// WEEK 11: SECURITY AND ACCESSIBILITY
+// ==========================================
+
+// Prevent unsafe HTML insertion:
+// Use textContent for user-provided text.
+// Do not use innerHTML with untrusted input.
+
+// Validate student task input before displaying it.
+// Use allow-list validation where possible.
+
+// Keyboard accessibility is supported through:
+// 1. Semantic HTML
+// 2. Visible focus indicators
+// 3. Escape key menu support
+// 4. Accessible navigation state
+
+console.log("Weeks 7, 8, 9, 10 and 11 JavaScript loaded successfully!");
